@@ -1,5 +1,8 @@
 (garden_site) {
     encode zstd gzip
+    handle /parties/main/global {
+        reverse_proxy 127.0.0.1:3829
+    }
     handle_path /_next/static/* {
         root * /srv/tarat-garden/current/.next/static
         header Cache-Control "public, max-age=31536000, immutable"

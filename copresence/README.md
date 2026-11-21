@@ -15,9 +15,9 @@ A personal digital garden built with Next.js 16 — featuring writings, projects
 ### Interactive Features
 
 #### 🌐 Copresence
-Real-time cursor visualization showing other visitors on the site. Built with PartyKit WebSockets, creates a beautiful heat-map effect that shows where people are looking.
+A shared WebSocket room turns other visitors’ cursor positions into soft heat spots on the page.
 
-**Tech:** PartyKit, Canvas API, WebSockets
+**Tech:** PartySocket, Canvas API, WebSockets
 
 #### 🔮 Semantic Network (/network)
 Interactive D3.js force-directed graph visualizing connections between projects, writings, and experience based on semantic similarity of embeddings.
@@ -67,7 +67,7 @@ Firebase-powered like button on writings (real-time counter, IP-based rate limit
 - **Content:** Markdown + Gray Matter (frontmatter parsing)
 - **Deployment:** Caddy on the VPS, with a capped Next.js service
 - **Startup metrics:** PostHog
-- **Real-time:** PartyKit (WebSockets)
+- **Real-time:** PartySocket client and a same-origin WebSocket cursor room
 - **AI/ML:** @xenova/transformers, Groq API, sentence-transformers (Python)
 - **Database:** Firebase (likes)
 - **Visualization:** D3.js (network graph)
@@ -100,8 +100,8 @@ Create a `.env.local` file:
 # Groq API (for Tarat AI)
 GROQ_API_KEY=your_groq_api_key
 
-# PartyKit (for Copresence)
-NEXT_PUBLIC_PARTYKIT_URL=your_partykit_url
+# Public host for the cursor room
+NEXT_PUBLIC_PARTYKIT_URL=https://www.tarat.space
 
 # Spotify API
 SPOTIFY_CLIENT_ID=your_spotify_client_id
@@ -196,7 +196,8 @@ copresence/
 │   ├── create_embeddings.py      # Generate embeddings
 │   ├── covert_to_json.py         # Convert pkl to JSON
 │   └── requirements.txt          # Python deps
-├── party-kit-server/             # PartyKit server for copresence
+├── hosting/start.cjs             # Production WebSocket room and Next entry point
+├── party-kit-server/             # Original PartyKit implementation
 └── next.config.ts                # Next.js config (webpack setup)
 ```
 
@@ -333,7 +334,7 @@ node hosting/package.mjs
 
 Install the resulting `.next/standalone` directory under `/srv/tarat-garden/releases/<release>`. Caddy needs read access to `public`, `.next/static`, and `static-html`. The dedicated `tarat-garden` service account needs read access to the release and write access to Next's ISR cache. Keep private runtime settings in the root-owned `/etc/tarat-garden/runtime.env` with mode 0600. Switch `/srv/tarat-garden/current` to the new release, then restart `tarat-garden.service`. Retain the previous release for rollback.
 
-The templates are in `hosting/Caddyfile` and `hosting/tarat-garden.service`. Caddy serves immutable page HTML and assets from disk. The loopback service on port 3827 handles hourly page refreshes, client navigation and APIs. Verify the homepage, one project and writing, the sitemap, and a read from the likes API after each deployment.
+The templates are in `hosting/Caddyfile` and `hosting/tarat-garden.service`. Caddy serves immutable page HTML and assets from disk. The loopback service on port 3827 handles hourly page refreshes, client navigation and APIs. The same process serves the cursor room on loopback port 3829. Verify the homepage, one project and writing, the sitemap, and a read from the likes API after each deployment.
 
 ## 🤝 Contributing
 

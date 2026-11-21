@@ -71,6 +71,12 @@ export default function Copresence() {
       const { default: PartySocket } = await import("partysocket");
       if (cancelled) return;
 
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
       const ws = new PartySocket({ host: ROOM_HOST, room: "global" });
       const peers = new Map<string, Peer & { seed: number }>();
       const myId = crypto.randomUUID();
@@ -120,15 +126,11 @@ export default function Copresence() {
         } catch {}
       };
 
+      const onClose = () => peers.clear();
+      ws.addEventListener("close", onClose);
       ws.addEventListener("message", onMessage as EventListener);
       window.addEventListener("pointermove", onPointer, { passive: true });
       window.addEventListener("touchmove", onTouch, { passive: true });
-
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
 
       const resizeCanvas = () => {
         canvas.width = window.innerWidth;
@@ -168,6 +170,7 @@ export default function Copresence() {
         window.removeEventListener("pointermove", onPointer);
         window.removeEventListener("touchmove", onTouch);
         window.removeEventListener("resize", resizeCanvas);
+        ws.removeEventListener("close", onClose);
         ws.removeEventListener("message", onMessage as EventListener);
         try {
           ws.close();

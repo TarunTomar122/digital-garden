@@ -10,7 +10,7 @@ Group=tarat-garden
 WorkingDirectory=/srv/tarat-garden/current
 Environment=NODE_ENV=production HOSTNAME=127.0.0.1 PORT=3827 NEXT_TELEMETRY_DISABLED=1 MALLOC_ARENA_MAX=2
 LoadCredential=runtime.env:/etc/tarat-garden/runtime.env
-ExecStart=/usr/local/bin/node --max-old-space-size=192 --env-file=%d/runtime.env server.js
+ExecStart=/usr/local/bin/node --max-old-space-size=192 --env-file=%d/runtime.env hosting/start.cjs
 Restart=on-failure
 RestartSec=8
 MemoryHigh=240M

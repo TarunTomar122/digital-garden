@@ -17,3 +17,7 @@ for (const [route, settings] of Object.entries(routes)) {
   await mkdir(path.dirname(target), { recursive: true });
   await cp(path.join('.next/server/app', route + '.html'), target);
 }
+
+await mkdir(path.join(release, 'hosting'), { recursive: true });
+await cp('hosting/start.cjs', path.join(release, 'hosting/start.cjs'));
+await cp('node_modules/ws', path.join(release, 'node_modules/ws'), { recursive: true });
