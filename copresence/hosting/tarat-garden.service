@@ -1,0 +1,36 @@
+[Unit]
+Description=Tarat digital garden
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+User=tarat-garden
+Group=tarat-garden
+WorkingDirectory=/srv/tarat-garden/current
+Environment=NODE_ENV=production HOSTNAME=127.0.0.1 PORT=3827 NEXT_TELEMETRY_DISABLED=1 MALLOC_ARENA_MAX=2
+LoadCredential=runtime.env:/etc/tarat-garden/runtime.env
+ExecStart=/usr/local/bin/node --max-old-space-size=192 --env-file=%d/runtime.env server.js
+Restart=on-failure
+RestartSec=8
+MemoryHigh=240M
+MemoryMax=384M
+MemorySwapMax=32M
+CPUQuota=40%
+TasksMax=48
+Nice=10
+IOWeight=20
+OOMScoreAdjust=650
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+CapabilityBoundingSet=
+InaccessiblePaths=-/run/docker.sock
+ReadWritePaths=/srv/tarat-garden/current/.next
+LogRateLimitIntervalSec=60
+LogRateLimitBurst=80
+
+[Install]
+WantedBy=multi-user.target

@@ -1,8 +1,7 @@
 import { NextRequest } from "next/server";
 import Groq from "groq-sdk";
 
-// NOTE: Key is hardcoded per request. In production, move to env.
-const apiKey = process.env.NEXT_PUBLIC_GROQ_API_KEY;
+const apiKey = process.env.GROQ_API_KEY;
 const groq = new Groq({ apiKey });
 
 export async function POST(req: NextRequest) {

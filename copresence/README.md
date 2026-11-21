@@ -65,8 +65,8 @@ Firebase-powered like button on writings (real-time counter, IP-based rate limit
 - **Styling:** TailwindCSS 4 + Custom Prose
 - **Fonts:** Geist Sans, Geist Mono, Canela (display)
 - **Content:** Markdown + Gray Matter (frontmatter parsing)
-- **Deployment:** Vercel
-- **Analytics:** Vercel Analytics
+- **Deployment:** Caddy on the VPS, with a capped Next.js service
+- **Startup metrics:** PostHog
 - **Real-time:** PartyKit (WebSockets)
 - **AI/ML:** @xenova/transformers, Groq API, sentence-transformers (Python)
 - **Database:** Firebase (likes)
@@ -98,7 +98,7 @@ Create a `.env.local` file:
 
 ```env
 # Groq API (for Tarat AI)
-NEXT_PUBLIC_GROQ_API_KEY=your_groq_api_key
+GROQ_API_KEY=your_groq_api_key
 
 # PartyKit (for Copresence)
 NEXT_PUBLIC_PARTYKIT_URL=your_partykit_url
@@ -110,7 +110,7 @@ SPOTIFY_REFRESH_TOKEN=your_spotify_refresh_token
 
 
 # Firebase (for like button)
-FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
 FIREBASE_PRIVATE_KEY=your_private_key
 FIREBASE_CLIENT_EMAIL=your_client_email
 ```
@@ -321,23 +321,19 @@ Content here...
 
 ## 🚢 Deployment
 
-### Vercel (Recommended)
+The canonical site is https://www.tarat.space. Hostinger manages the apex A record and the www CNAME. Caddy handles HTTPS and redirects the apex to www.
 
-1. Push to GitHub
-2. Import to Vercel
-3. Add environment variables
-4. Deploy
-
-**Important:** Vercel will use webpack automatically due to `package.json` scripts.
-
-### Manual Deployment
+Build off the VPS from the `copresence` directory with the garden environment configured:
 
 ```bash
+npm ci
 npm run build
-npm run start
+node hosting/package.mjs
 ```
 
-Serve on port 3000.
+Install the resulting `.next/standalone` directory under `/srv/tarat-garden/releases/<release>`. Caddy needs read access to `public`, `.next/static`, and `static-html`. The dedicated `tarat-garden` service account needs read access to the release and write access to Next's ISR cache. Keep private runtime settings in the root-owned `/etc/tarat-garden/runtime.env` with mode 0600. Switch `/srv/tarat-garden/current` to the new release, then restart `tarat-garden.service`. Retain the previous release for rollback.
+
+The templates are in `hosting/Caddyfile` and `hosting/tarat-garden.service`. Caddy serves immutable page HTML and assets from disk. The loopback service on port 3827 handles hourly page refreshes, client navigation and APIs. Verify the homepage, one project and writing, the sitemap, and a read from the likes API after each deployment.
 
 ## 🤝 Contributing
 

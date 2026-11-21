@@ -57,7 +57,7 @@ export default async function RootLayout({
           <Copresence />
         </div>
         {children}
-        <Analytics />
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );
