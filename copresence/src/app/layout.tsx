@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Domine, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Crimson_Pro, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Copresence from "@/components/Copresence";
 import {
@@ -11,14 +11,24 @@ import {
 
 import { Analytics } from "@vercel/analytics/next"
 
-const domine = Domine({
-  variable: "--font-domine",
+const crimson = Crimson_Pro({
+  variable: "--font-crimson",
   subsets: ["latin"],
+  weight: ["300", "400", "600"],
+  style: ["normal", "italic"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["300", "400", "600"],
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["300", "400"],
 });
 
 export const metadata: Metadata = {
@@ -49,10 +59,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${domine.variable} ${geistMono.variable} antialiased`}
-      >
+    <html
+      lang="en"
+      className={`${crimson.variable} ${cormorant.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="antialiased">
         <div className="fixed inset-0 overflow-hidden pointer-events-none z-[60]">
           <Copresence />
         </div>

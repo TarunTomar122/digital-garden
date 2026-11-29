@@ -73,9 +73,16 @@ export default function ResumeViewer({ html }: { html: string }) {
     };
   }, [resizeIframe]);
 
+  // Webfonts load inside the frame after onLoad and change its height.
+  const handleLoad = useCallback(() => {
+    resizeIframe();
+    const doc = iframeRef.current?.contentDocument;
+    doc?.fonts?.ready.then(resizeIframe).catch(() => {});
+  }, [resizeIframe]);
+
   return (
     <div>
-      <div className="panel resume-panel">
+      <div className="resume-panel">
         <iframe
           ref={iframeRef}
           title="Resume"
@@ -83,7 +90,7 @@ export default function ResumeViewer({ html }: { html: string }) {
           className="resume-iframe w-full border-0 bg-transparent overflow-hidden p-0 m-0"
           sandbox="allow-same-origin"
           scrolling="no"
-          onLoad={resizeIframe}
+          onLoad={handleLoad}
         />
       </div>
     </div>

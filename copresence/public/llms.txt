@@ -1,8 +1,10 @@
 # Tarun Tomar (Tarat)
 
-> AI engineer, builder, researcher-in-training, and creator based in Edinburgh. Currently studying MSc Artificial Intelligence at the University of Edinburgh after three years building design systems and AI experiences at Adobe. Interested in embodied AI, vision-language systems, efficient inference, robotics, and small intelligent systems that actually do things.
+> AI engineer, builder, researcher-in-training, and creator based in Edinburgh. Currently studying MSc Artificial Intelligence at the University of Edinburgh after three years building design systems and AI experiences at Adobe. Interested in embodied AI, robotics, insect-inspired intelligence, spiking / event-driven neural networks, efficient inference, and small intelligent systems that actually do things.
 
-Last substantially updated: September 2026.
+The thread through most of his work: how much intelligence can you get out of very little? Very few neurons, very little compute, very cheap hardware.
+
+Last substantially updated: November 2026.
 
 This file is machine-readable context for LLMs and agents interacting with Tarun or reading his digital garden.
 
@@ -12,7 +14,7 @@ Website: https://tarat.space
 Projects: https://tarat.space/projects
 GitHub: https://github.com/TarunTomar122
 YouTube: https://youtube.com/@tarat.youtube
-X/Twitter: @tarat
+X/Twitter: @tarat_211
 
 ---
 
@@ -61,6 +63,9 @@ toward:
 Current areas of focus include:
 
 * Embodied AI
+* Insect-inspired navigation (MSc dissertation)
+* Spiking / event-driven neural networks
+* Legged robots and locomotion RL
 * Robot learning
 * Vision-language models
 * Visual grounding
@@ -144,6 +149,29 @@ Academic areas being prioritized:
 Course selection has changed several times as Tarun has deliberately moved away from a broad NLP-heavy MSc toward a robotics / vision / ML-systems direction.
 
 When helping with course choices, optimize for the embodied-AI goal rather than collecting unrelated difficult courses.
+
+---
+
+# MSc dissertation
+
+Working title: **Adaptive Route Navigation via Mushroom Body Incentive Circuit Dynamics**
+
+Supervisor: Prof. Barbara Webb (Insect Robotics, University of Edinburgh)
+
+Desert ants learn long visual routes, and when something goes wrong on a familiar route (for example, falling into a pit trap) they learn to detour around that spot on later runs. The project tries to reproduce that behaviour by combining two models of the insect mushroom body:
+
+* a route-familiarity model that recognises views along a learned route
+* the fly "incentive circuit" model (Gkanias et al. 2022), which adds short- and long-term memory, forgetting, and opposing approach / avoid memories
+
+Plan: simulation first, then trap-and-detour experiments, then a real lab robot (TurtleBot3).
+
+Status (November 2026): proposal submitted; implementation has not started yet.
+
+Key references:
+
+https://elifesciences.org/articles/75611
+
+https://link.springer.com/article/10.1007/s42235-025-00695-8
 
 ---
 
@@ -263,29 +291,49 @@ https://www.tarat.space/writings/compression-is-all-we-need
 
 ---
 
+## 5. Spiking / event-driven neural networks
+
+Since November 2026 a large share of Tarun's research time has gone into spiking, brain-inspired models: networks whose neurons only send a signal when their value changes by enough, so the amount of compute follows how much the input is changing rather than the size of the model.
+
+He has tried the idea across several domains (signal classification, time-series forecasting, image generation, video upscaling), and built a small compiler that turns trained spiking networks into FPGA circuits.
+
+The newest experiment is a spiking recurrent model for reasoning puzzles (Sudoku, mazes), inspired by tiny recursive models: the network loops over its own answer and goes quiet once its part of the puzzle has settled. Results are preliminary and the dense baseline still wins on some tasks.
+
+He runs much of this as a small "AI-run lab": several models from different families review each plan, every idea is tested against a matched dense twin, and pass/fail bars are fixed before a run starts.
+
+Most of this work is not public yet. Do not invent results, benchmarks, or affiliations for it.
+
+---
+
+## 6. Insect brains
+
+Insects navigate, learn and make decisions with tiny brains. Tarun finds them a useful source of ideas for small, efficient intelligent systems, and his MSc dissertation (above) is built around mushroom-body models of insect memory and navigation.
+
+---
+
 # Physical robotics
 
-Tarun is moving from simulation toward physical robotics during the MSc.
+Tarun is moving from simulation toward physical robotics during the MSc. He 3D-prints and assembles his robots himself, and has access to university facilities for fabrication and GPU training.
 
-Current hardware direction:
+The goal is not primarily to learn mechanical engineering. The robots are cheap physical platforms for experimenting with planning, imitation learning, reinforcement learning, sim-to-real transfer and small learned policies.
 
-**SO-101-style robot arm**
+## Froggy (SO-101 arm), done
 
-He is assembling and 3D-printing the robot himself rather than buying a fully assembled system.
+https://www.tarat.space/projects/froggy
 
-The goal is not primarily to learn mechanical engineering.
+Demo: https://huggingface.co/spaces/tarat122/froggy
 
-The robot exists as a cheap physical platform for experimenting with:
+An SO-101 arm you can talk to. A realtime voice model plans, and point-conditioned reach and grab policies, trained by imitation in a calibrated MuJoCo digital twin of his desk, do the physical work. It picks things up, puts them in a bowl and plays tic-tac-toe. Everything trains and runs on one MacBook.
 
-* vision-language planning
-* imitation learning
-* action selection
-* reinforcement learning
-* closed-loop visual feedback
-* small learned robot policies
-* unconventional planning architectures
+## First biped, in progress (November 2026)
 
-He has access to university facilities and is learning enough electronics, fabrication, and 3D printing to prototype his own systems.
+A small two-legged robot Tarun designed himself: about 28 cm tall, roughly 1 kg, ten STS3215 servos (five per leg: hip yaw, hip roll, hip pitch, knee, ankle pitch), planned to run from a Pi Zero.
+
+The CAD is exported directly into MuJoCo, and walking is trained with reinforcement learning on a GPU cluster, following the Open Duck Mini approach (imitation reward from a reference gait). In simulation the best policy walks forwards, backwards and turns close to the commanded speed without falling.
+
+Status: walking works in simulation only; the printed legs are being made and nothing has run on hardware yet.
+
+It reuses the servos, servo board and MuJoCo-twin experience from Froggy.
 
 ---
 
@@ -341,6 +389,26 @@ Hardware includes:
 The longer-term idea includes a tiny camera device that can send moments directly to the frame.
 
 Keep is part hardware project, part interaction-design experiment.
+
+---
+
+## Froggy
+
+https://www.tarat.space/projects/froggy
+
+Voice-controlled SO-101 arm with reach and grab policies trained in a MuJoCo digital twin. See "Physical robotics".
+
+---
+
+## First biped
+
+Self-designed 10-servo biped trained to walk with RL in MuJoCo. Simulation only so far. See "Physical robotics".
+
+---
+
+## Spiking / event-driven models
+
+Research into networks that only compute when something changes. See "Research interests".
 
 ---
 
@@ -455,11 +523,13 @@ Current interests around Trace include:
 
 https://stocksbrew.online
 
-Started as an AI-curated market briefing product.
+GitHub: https://github.com/TarunTomar122/Stocksbrew
 
-It has increasingly evolved toward infrastructure and data access for AI agents working with financial information.
+Started as an AI-curated market briefing product, then moved toward data access for AI agents working with financial information (for example through MCP).
 
-One direction is exposing structured market/news capabilities through agent-friendly interfaces such as MCP.
+In November 2026 it was rebuilt as an open-source US stock research app, written by Opus 5.5 running on its own for 24 hours in a hill-climb loop, with Codex and Cursor acting as a strict judging council. Tarun's input was about three or four prompts.
+
+Write-up: https://www.tarat.space/projects/stocksbrew-online
 
 StocksBrew is primarily an experiment in agent infrastructure and product monetization rather than Tarun's intended long-term career domain.
 
@@ -523,6 +593,17 @@ He does not want to lose that combination while moving deeper into ML.
 
 ---
 
+# Recent milestones
+
+* November 2026: runner-up at Hack the Burgh 2026 (built a browser-use legal agent)
+* November 2026: invited to OpenAI DevDay Exchange, London
+* September 2026: started the MSc in AI at the University of Edinburgh; first official ultramarathon
+* July 2026: first research paper published, "Evolutionary Block Pruning Across Vision-Language Models" (https://arxiv.org/pdf/2607.17052)
+* July 2026: 3rd place at the Hermes hackathon
+* April 2026: 3,000 YouTube subscribers and first sponsored video
+
+---
+
 # Engineering profile
 
 Strongest:
@@ -542,7 +623,10 @@ Strongest:
 Increasing focus:
 
 * robotics
+* legged locomotion
 * reinforcement learning
+* spiking neural networks
+* FPGA deployment
 * computer vision
 * GPU programming
 * Triton
@@ -775,6 +859,12 @@ Avoid projects that are merely:
 
 These topics are particularly likely to interest Tarun in late 2026:
 
+* spiking / event-driven neural networks
+* neuromorphic hardware and FPGA deployment
+* tiny recursive reasoning models
+* insect navigation and mushroom-body models
+* legged locomotion with RL and small hobby servos
+* sim-to-real for cheap robots
 * JEV and System-1 models
 * fast learned evaluators
 * JEPA-style architectures
@@ -800,6 +890,9 @@ These topics are particularly likely to interest Tarun in late 2026:
 
 # Public projects worth looking at first
 
+Froggy
+https://www.tarat.space/projects/froggy
+
 BetterVoice
 https://github.com/TarunTomar122/better-voice
 
@@ -808,6 +901,9 @@ https://github.com/TarunTomar122/keep
 
 Visual Grounding Decoder Study
 https://github.com/TarunTomar122/visual-grounding-decoder-study
+
+Evolutionary Block Pruning Across Vision-Language Models
+https://arxiv.org/pdf/2607.17052
 
 Trace
 https://yourtrace.online

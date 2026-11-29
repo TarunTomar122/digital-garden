@@ -15,15 +15,14 @@ export default async function ResumePage() {
 
   return (
     <main className="raw-doc">
-      <div className="raw-doc-inner" style={{ maxWidth: "860px" }}>
-        <header className="page-head">
-          <div className="resume-page-title-row">
-            <h1>Resume</h1>
-            <ResumeDownloadButton html={html} />
-          </div>
+      <div className="raw-doc-inner">
+        {/* The story carries its own name header, so the page head stays a quiet aside. */}
+        <header className="resume-head">
+          <h1 className="sr-only">Resume</h1>
           <p className="note">
-            Resumes are useless... I'd rather tell you my story.
+            Resumes are useless... I&apos;d rather tell you my story.
           </p>
+          <ResumeDownloadButton html={html} />
         </header>
         <ResumeViewer html={html} />
       </div>
