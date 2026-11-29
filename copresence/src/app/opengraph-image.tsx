@@ -1,7 +1,7 @@
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/lib/og-image";
 
 export const alt =
-  "Tarat — robotics, AI, and small things on the internet";
+  "Tarat — robots, small brains, and AI that does more with less";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -10,6 +10,6 @@ export default function Image() {
     kicker: "Tarat's Garden",
     title: "Tarat",
     description:
-      "Robotics, AI, and small things on the internet. Currently a student at the University of Edinburgh.",
+      "Robots, small brains, and AI that does more with less. Currently a student at the University of Edinburgh.",
   });
 }

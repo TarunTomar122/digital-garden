@@ -2,48 +2,27 @@ import { ImageResponse } from "next/og";
 import fs from "node:fs";
 import path from "node:path";
 
-const fontRegular = fs.readFileSync(
-  path.join(process.cwd(), "public/fonts/Domine/Domine-Regular.woff")
-);
-const fontBold = fs.readFileSync(
-  path.join(process.cwd(), "public/fonts/Domine/Domine-Bold.woff")
-);
+// Share cards match the site: warm paper with a dot grid, Cormorant Garamond
+// for display type, Crimson Pro for text, and the biped from the homepage.
+// Static woff files because the OG renderer can't read woff2 or variable fonts.
 
-const ROBOT_ARM_SVG = `<svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fafafa"/><stop offset="0.55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#c9c9ce"/>
-    </linearGradient>
-    <radialGradient id="j" cx="0.35" cy="0.3" r="0.95">
-      <stop offset="0" stop-color="#52525b"/><stop offset="1" stop-color="#18181b"/>
-    </radialGradient>
-  </defs>
-  <ellipse cx="150" cy="272" rx="60" ry="8" fill="rgba(23,23,23,0.08)"/>
-  <rect x="116" y="263" width="68" height="10" rx="4" fill="#18181b"/>
-  <rect x="128" y="231" width="44" height="36" rx="9" fill="#18181b"/>
-  <circle cx="150" cy="224" r="18" fill="url(#j)"/>
-  <circle cx="150" cy="224" r="11" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="2.5 3.5" opacity="0.9"/>
-  <circle cx="150" cy="224" r="4" fill="#71717a"/>
-  <g transform="translate(150 220) rotate(-78)">
-    <rect x="8" y="-12" width="72" height="24" rx="12" fill="url(#m)" stroke="#a1a1aa" stroke-width="1"/>
-    <rect x="20" y="-4" width="42" height="8" rx="4" fill="#18181b" opacity="0.82"/>
-    <circle cx="80" cy="0" r="14" fill="url(#j)"/>
-    <circle cx="80" cy="0" r="5" fill="#3f3f46"/>
-    <circle cx="80" cy="0" r="2" fill="#a1a1aa"/>
-    <g transform="translate(80 0) rotate(20)">
-      <rect x="6" y="-10" width="64" height="20" rx="10" fill="url(#m)" stroke="#a1a1aa" stroke-width="1"/>
-      <rect x="16" y="-3.5" width="38" height="7" rx="3.5" fill="#18181b" opacity="0.82"/>
-      <rect x="64" y="-11" width="16" height="22" rx="5" fill="#18181b"/>
-      <circle cx="72" cy="0" r="3" fill="#52525b"/>
-      <g transform="translate(78 0)">
-        <path d="M0 -14 C10 -15 20 -13 27 -9 L23 -3 C17 -6 9 -6 2 -5 Z" fill="#27272a"/>
-        <path d="M0 14 C10 15 20 13 27 9 L23 3 C17 6 9 6 2 5 Z" fill="#27272a"/>
-      </g>
-    </g>
-  </g>
-</svg>`;
+const font = (file: string) => fs.readFileSync(path.join(process.cwd(), "public/fonts", file));
+const cormorantLight = font("Cormorant/CormorantGaramond-Light.woff");
+const cormorantItalic = font("Cormorant/CormorantGaramond-Italic.woff");
+const crimsonRegular = font("CrimsonPro/CrimsonPro-Regular.woff");
+const crimsonItalic = font("CrimsonPro/CrimsonPro-Italic.woff");
 
-const armDataUri = `data:image/svg+xml,${encodeURIComponent(ROBOT_ARM_SVG)}`;
+// A still of the homepage biped (387 × 504, transparent), same pose as the hero.
+const bipedDataUri = `data:image/png;base64,${fs
+  .readFileSync(path.join(process.cwd(), "public/models/biped-og.png"))
+  .toString("base64")}`;
+
+const PAPER = "#fdfbf7";
+const INK = "#1a1a1a";
+const SOFT = "#4a4640";
+const MUTED = "#6b6b6b";
+const ACCENT = "#8b7355";
+const ACCENT_LIGHT = "#b09a7e";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
@@ -55,7 +34,7 @@ type OgProps = {
 };
 
 export function renderOgImage({ kicker, title, description }: OgProps) {
-  const titleSize = title.length > 64 ? 52 : title.length > 34 ? 64 : 78;
+  const titleSize = title.length > 64 ? 58 : title.length > 34 ? 72 : 104;
   const desc =
     description && description.length > 150
       ? `${description.slice(0, 147).trimEnd()}…`
@@ -69,22 +48,25 @@ export function renderOgImage({ kicker, title, description }: OgProps) {
           height: "100%",
           display: "flex",
           alignItems: "center",
-          background: "#ffffff",
-          padding: "48px 72px",
-          fontFamily: "Domine",
+          backgroundColor: PAPER,
+          backgroundImage: "radial-gradient(circle at center, rgba(120,112,100,0.26) 1.4px, transparent 2px)",
+          backgroundSize: "30px 30px",
+          padding: "40px 80px 40px 64px",
+          fontFamily: "Crimson Pro",
         }}
       >
         <div
           style={{
             display: "flex",
-            alignItems: "center",
+            alignItems: "flex-end",
             justifyContent: "center",
-            width: 340,
+            width: 360,
+            height: 520,
             flexShrink: 0,
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={armDataUri} width={300} height={300} alt="" />
+          <img src={bipedDataUri} width={340} height={443} alt="" />
         </div>
 
         <div
@@ -93,20 +75,19 @@ export function renderOgImage({ kicker, title, description }: OgProps) {
             flexDirection: "column",
             justifyContent: "center",
             flex: 1,
-            paddingLeft: 44,
-            borderLeft: "1px solid #e4e4e7",
-            minHeight: 420,
+            paddingLeft: 56,
           }}
         >
           {kicker ? (
             <div
               style={{
                 display: "flex",
-                fontSize: 20,
-                letterSpacing: 4,
-                textTransform: "uppercase",
-                color: "#71717a",
-                marginBottom: 20,
+                fontFamily: "Cormorant Garamond",
+                fontStyle: "italic",
+                fontSize: 32,
+                letterSpacing: 0.6,
+                color: ACCENT,
+                marginBottom: 6,
               }}
             >
               {kicker}
@@ -116,23 +97,36 @@ export function renderOgImage({ kicker, title, description }: OgProps) {
           <div
             style={{
               display: "flex",
+              fontFamily: "Cormorant Garamond",
+              fontWeight: 300,
               fontSize: titleSize,
-              fontWeight: 700,
-              color: "#171717",
-              lineHeight: 1.12,
-              letterSpacing: -1.5,
+              color: INK,
+              lineHeight: 1.1,
+              letterSpacing: titleSize > 90 ? 5 : 1,
             }}
           >
             {title}
           </div>
 
+          {/* The site's hairline rule, in place of a border. */}
+          <div
+            style={{
+              display: "flex",
+              width: 60,
+              height: 1.5,
+              backgroundColor: ACCENT_LIGHT,
+              marginTop: 28,
+              marginBottom: 26,
+            }}
+          />
+
           {desc ? (
             <div
               style={{
                 display: "flex",
-                fontSize: 27,
-                color: "#52525b",
-                marginTop: 24,
+                fontStyle: "italic",
+                fontSize: 30,
+                color: SOFT,
                 lineHeight: 1.45,
               }}
             >
@@ -145,14 +139,14 @@ export function renderOgImage({ kicker, title, description }: OgProps) {
               display: "flex",
               alignItems: "center",
               gap: 14,
-              marginTop: 40,
-              fontSize: 24,
-              color: "#171717",
+              marginTop: 34,
+              fontSize: 25,
+              color: MUTED,
             }}
           >
             <span>tarat.space</span>
-            <span style={{ color: "#d4d4d8" }}>·</span>
-            <span style={{ color: "#71717a" }}>@tarat_211</span>
+            <span style={{ color: ACCENT_LIGHT }}>·</span>
+            <span style={{ fontStyle: "italic" }}>@tarat_211</span>
           </div>
         </div>
       </div>
@@ -160,8 +154,10 @@ export function renderOgImage({ kicker, title, description }: OgProps) {
     {
       ...OG_SIZE,
       fonts: [
-        { name: "Domine", data: fontRegular, weight: 400 as const },
-        { name: "Domine", data: fontBold, weight: 700 as const },
+        { name: "Cormorant Garamond", data: cormorantLight, weight: 300 as const, style: "normal" as const },
+        { name: "Cormorant Garamond", data: cormorantItalic, weight: 400 as const, style: "italic" as const },
+        { name: "Crimson Pro", data: crimsonRegular, weight: 400 as const, style: "normal" as const },
+        { name: "Crimson Pro", data: crimsonItalic, weight: 400 as const, style: "italic" as const },
       ],
     }
   );
