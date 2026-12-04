@@ -24,30 +24,15 @@ updated: "2026-12-04"
 
 ![Top-left: the real front camera. Top-right: the 3D splat input with our car. Bottom: the model's output from two noise seeds](/assets/posts/mini-reality-view/thumbnail.jpg)
 
-### Overview
-
-Tesla cars can show the driver a "chase cam" view: their own car driving through the real street, seen from a camera floating behind it. Mini Reality View is my home-made version of it.
+Tesla released FSD v15 recently, and the Reality View feature got me hooked. Seeing your own car driving through a real street from a floating chase cam, using just the car's cameras, made me want to build a small version of it myself.
 
 ####
 
-Six ordinary car cameras go in, and a real-looking video of the car seen from 7.5 m behind and 2.4 m up comes out. It's camera-only: no LiDAR and no HD map at run time. Nothing ever filmed the street from that spot, so the model has to work out what that camera would see.
-
-####
-
-I test it on real drives from [nuScenes](https://www.nuscenes.org/), a public set of drives recorded in Boston and Singapore with six cameras around the car.
+**So I built Mini Reality View.** Six normal car cameras go in (tested on real drives from Boston and Singapore), and a chase-cam video from 7.5 meters behind the car comes out. No LiDAR, no HD maps.
 
 <video src="/assets/posts/mini-reality-view/splats-vs-model.mp4" poster="/assets/posts/mini-reality-view/splats-vs-model.jpg" autoPlay muted loop playsInline controls></video>
 
-*Left: what the 3D step alone can build from the cameras, full of holes and smears. Right: the same moment after the video model. A real drive through a Boston junction.*
-
-### Highlights
-
-- **Camera-only:** six cameras in, photo-real chase view out
-- **3D splats in one pass** with DrivingForward, rendered from the virtual chase camera
-- **Wan 2.1 VACE (1.3B) + a trained LoRA** on the VACE branch, plugged into **CausVid** so a clip takes **3 steps** instead of 24
-- **No invented cars:** drawing our own car into the input took made-up cars from 8 and 7 per drive to **0**
-- **No jumps between clips:** overlapping clips are denoised together
-- **3D step at 90 ms/frame**, the full pipeline at about 1 s/frame offline for now
+*Left: the 3D Gaussian splats alone, full of holes and smears. Right: the same moment after the video model. A real drive through a Boston junction.*
 
 ### How it works
 
@@ -55,55 +40,85 @@ I test it on real drives from [nuScenes](https://www.nuscenes.org/), a public se
 
 ####
 
-| Step | What happens |
-|---|---|
-| 1. 3D splats | DrivingForward turns the six camera images into 3D Gaussian splats in one pass |
-| 2. Chase view | The splats are rendered from a virtual camera 7.5 m behind and 2.4 m up, at 832×480. Stray splats and anything right behind us are removed, and every part no camera saw stays black |
-| 3. Our car | Our car is drawn into that picture and marked "keep", so the model leaves it exactly as it is |
-| 4. Video model | CausVid (3-step Wan 2.1) plus the trained VACE branch fills the holes and makes it photo-real. Overlapping 17-frame clips are denoised together, so there are no jumps |
+There are four steps:
 
 ####
 
-Step 3 sounds small but it fixed a big problem. Without our car in the input, the spot where it should be was a black hole right in front of the camera, and the model loved filling it with a made-up car, often facing us.
-
-### How it's trained
-
-Nobody has a real photo taken from 7.5 m behind a car, so there's no ground truth for the chase view. The trick:
+**1. Build the 3D scene.** [DrivingForward](https://github.com/fangzhou2000/DrivingForward), a feed-forward Gaussian splatting model, turns the six camera images into 3D Gaussian splats in one quick pass. No slow per-scene fitting.
 
 ####
 
-> Build the splats from one moment, then look at them from where the front camera will be a moment later. The car keeps driving, so a moment later its front camera really is at that spot, and it took a real photo there. That photo is the answer.
+**2. Look at it from behind the car.** The splats are rendered from a virtual camera 7.5 m behind and 2.4 m up, at 832×480. Anything no camera saw stays black, so the next step knows exactly what it has to fill in.
 
 ####
 
-The "moment later" view has the same holes and smears as the chase view (the camera moves about 6 m and 1.7 s on average), so the model learns exactly the job it needs: repair, fill in, and make it look like the real photo.
+**3. Draw our own car in.** No model here, just drawing. Our car goes into the picture and those pixels are marked "keep".
 
 ####
 
-- **951 clips** of 17 frames from real nuScenes drives. The drives I show are kept out of training
-- **Moving cars are masked out** of the loss, since they're in a different place in the splats and in the photo
-- **Only a LoRA is trained**, on the VACE guide branch, for 3,000 steps. The big model stays frozen, and the same LoRA is then plugged into CausVid unchanged
+**4. Make it look real.** [Wan 2.1 VACE](https://github.com/ali-vilab/VACE) (1.3B) running on [CausVid](https://github.com/tianweiy/CausVid), plus my trained LoRA, fills the holes and makes it photo-real in just 3 denoising steps.
 
 ####
 
-What didn't help: a text prompt ("a sharp, photo-real city street") barely sharpened anything, invented road markings in the holes and made rendering 2–3× slower. A special round of training on parked cars made solid cars, but often in the wrong colour (a white trailer came out rusty orange).
+The video model works on 17-frame clips. Neighbouring clips overlap and get denoised together, so the video doesn't jump every time a new clip starts.
+
+### Training without an answer key
+
+The most interesting part was figuring out how to train it when there is no answer key. Nobody has a camera floating behind a car recording real video from that exact spot.
+
+####
+
+The trick that worked: train on a view where a real photo **does** exist.
+
+####
+
+nuScenes is a recording. Six cameras film the whole drive, and it also logs exactly where the car and each camera were at every moment. So for every training example:
+
+####
+
+- **Build the 3D scene** (Gaussian splats) from the six cameras at one moment.
+- **Render it from where the front camera will be 1.7 seconds later.** The car really drives to that spot, about 6 m ahead.
+- **The answer key is just a later frame of the same recording:** the photo the front camera actually took from that spot. Same viewpoint, so the pixels line up.
+
+####
+
+The model's job is the same in training and in use: take a rough splat render full of holes and smears, and turn it into a real-looking picture **from that same viewpoint**. The only thing that changes is where the splats are rendered from:
+
+####
+
+- **During training, the input is the splats rendered from the front camera's view** (1.7 s later). The output is checked against the real front-camera frame.
+- **During inference, the input is the splats rendered from the chase-cam view**, 7.5 m behind and 2.4 m above the car. There is no real photo from there, so there's nothing to check. The model just does the same cleanup it learned.
+
+![Top: training. The input is the splats rendered from the front camera's spot 1.7 s later, and the output is checked against the real frame recorded there (red = moving cars, ignored). Bottom: inference. The input is the splats rendered from behind the car, and the output is the chase view](/assets/posts/mini-reality-view/training-vs-use.jpg)
+
+####
+
+So the model never sees a single chase-cam view while training. It learns "rough splat render → real-looking picture" on front-camera views, and that skill carries over to the chase cam.
+
+### How the model is conditioned
+
+Wan 2.1 VACE has a separate "VACE" branch that lets you give it a guide video. I give it the splat render as the guide, plus a mask that says, for every pixel, either **keep** (a camera saw this, copy it) or **fill** (black hole, invent something believable that fits).
+
+####
+
+Out of the box the model has never seen splats, so I trained a small LoRA on just the VACE branch while the big model stays frozen:
+
+####
+
+- **951 clips** of 17 frames from real nuScenes drives, with the "1.7 seconds later" front-camera photos as the answer key. The drives I show are kept out of training
+- **Moving cars are masked out** of the loss, because a car that drove off between the two moments is in a different place in the splats and in the photo
+- **3,000 steps** of training
+
+####
+
+That version followed the street well but came out soft and blurry, and it needed 24 steps per clip. So I swapped the base model for CausVid, a distilled copy of Wan that makes a video in just **3 steps**, and plugged the same LoRA into it unchanged. The output got way crisper: blobs turned into real-looking cars, kerbs and crossings, with 8× fewer steps.
+
+![A rainy junction. Same input and same LoRA: the old 24-step model (middle) is blurry, CausVid in 3 steps (right) draws crisp cars and road](/assets/posts/mini-reality-view/causvid-vs-24-steps.jpg)
+
+####
+
+Things that didn't help: adding a text prompt ("a sharp, photo-real city street") barely sharpened anything and made it 2 to 3× slower, and a special training round on parked cars made solid cars, but often in the wrong colour (a white trailer came out rusty orange).
 
 ### Where it is now
 
-| Goal | Status |
-|---|---|
-| Real-looking cars | ✅ Photographic, no invented cars, checked on 4 drives |
-| Steady video | ✅ No jumps between clips |
-| Live at 10 fps | 🔧 3D step is down to 90 ms/frame. A frame-by-frame version is training; today it runs about 1 s/frame offline |
-
-####
-
-Still broken: parked cars standing close together sometimes merge, painted lettering turns into scribbles, and people get lost now and then. Next up is a much bigger training set, 8,778 clips from nuScenes with front and back cameras, night and rain.
-
-####
-
-The full write-up with all four test drives is [here](https://taruntomar122.github.io/mini-reality-view/), and every experiment that didn't make it is in the [repo](https://github.com/TarunTomar122/mini-reality-view).
-
-####
-
-PS: nuScenes and CausVid are non-commercial licences, so this one is research only.
+Right now the 3D step runs at 90 ms/frame, and the full pipeline is around 1 second per frame offline. Still plenty of rough edges (parked cars close together sometimes merge, and road text turns into scribbles), so next up is training on a much bigger set of drives, including night and rain.
