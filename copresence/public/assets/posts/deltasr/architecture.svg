@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 640" width="820" height="640" role="img" aria-label="One frame's journey through DeltaSR" font-family="Arial, Helvetica, sans-serif">
+<style>
+.t{font-size:17px;fill:#2a2622}
+.s{font-size:13.5px;fill:#6b6b6b;font-style:italic}
+.n{font-size:14px;fill:#5a534b;font-style:italic}
+.l{font-size:14px;fill:#3a342d}
+.io{fill:#dcefd6;stroke:#8cc283;stroke-width:1.5}
+.on{fill:#f3f1ec;stroke:#b8b2a8;stroke-width:1.5}
+.sp{fill:#f9e0d5;stroke:#dba38b;stroke-width:1.5}
+.mem{fill:#d4eaf9;stroke:#7cb2dc;stroke-width:1.5}
+.a{stroke:#3f3a35;stroke-width:1.6;fill:none}
+.d{stroke:#7cb2dc;stroke-width:1.8;fill:none;stroke-dasharray:5 5}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f3a35"/></marker>
+<marker id="bh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7cb2dc"/></marker>
+</defs>
+<rect width="820" height="640" fill="#fdfbf7"/>
+
+<rect x="40" y="36" width="200" height="76" rx="6" class="io"/>
+<text x="140" y="69" text-anchor="middle" class="t">low-res frame t</text>
+<text x="140" y="92" text-anchor="middle" class="s">320×180</text>
+<rect x="310" y="36" width="200" height="76" rx="6" class="on"/>
+<text x="410" y="69" text-anchor="middle" class="t">optical flow</text>
+<text x="410" y="92" text-anchor="middle" class="s">how things moved</text>
+<rect x="580" y="36" width="200" height="76" rx="6" class="sp"/>
+<text x="680" y="69" text-anchor="middle" class="t">encoder</text>
+<text x="680" y="92" text-anchor="middle" class="s">48 channels</text>
+<line x1="241" y1="74" x2="308" y2="74" class="a" marker-end="url(#ah)"/>
+<path d="M140,35 V18 H680 V34" class="a" marker-end="url(#ah)"/>
+<path d="M410,113 V150 H280 V208" class="a" marker-end="url(#ah)"/>
+<path d="M680,113 V172 H350 V208" class="a" marker-end="url(#ah)"/>
+
+<rect x="28" y="162" width="764" height="262" rx="8" fill="none" stroke="#8f897f" stroke-width="1.5" stroke-dasharray="2.5 4"/>
+
+<rect x="48" y="210" width="160" height="84" rx="6" class="mem"/>
+<text x="128" y="243" text-anchor="middle" class="t">memory read</text>
+<text x="128" y="268" text-anchor="middle" class="s">frames t−1, t−2, t−4</text>
+<rect x="234" y="210" width="160" height="84" rx="6" class="sp"/>
+<text x="314" y="257" text-anchor="middle" class="t">align &amp; merge</text>
+<rect x="420" y="210" width="180" height="84" rx="6" class="sp"/>
+<text x="510" y="240" text-anchor="middle" class="t">12 residual blocks</text>
+<text x="510" y="262" text-anchor="middle" class="t">80 channels</text>
+<text x="510" y="283" text-anchor="middle" class="s">charge neurons</text>
+<rect x="626" y="210" width="146" height="84" rx="6" class="sp"/>
+<text x="699" y="245" text-anchor="middle" class="t">upsample ×4</text>
+<text x="699" y="268" text-anchor="middle" class="s">+ bicubic skip</text>
+<line x1="209" y1="252" x2="232" y2="252" class="a" marker-end="url(#ah)"/>
+<line x1="395" y1="252" x2="418" y2="252" class="a" marker-end="url(#ah)"/>
+<line x1="601" y1="252" x2="624" y2="252" class="a" marker-end="url(#ah)"/>
+
+<path d="M510,295 V340 H128 V298" class="d" marker-end="url(#bh)"/>
+<text x="319" y="362" text-anchor="middle" class="n">features kept for the next frames</text>
+<text x="410" y="406" text-anchor="middle" class="n">only 4×4 tiles that changed more than τ are recomputed, the rest reuse their last result</text>
+
+<path d="M699,295 V478" class="a" marker-end="url(#ah)"/>
+<rect x="580" y="480" width="200" height="76" rx="6" class="io"/>
+<text x="680" y="513" text-anchor="middle" class="t">sharp frame t</text>
+<text x="680" y="536" text-anchor="middle" class="s">1280×720</text>
+<rect x="240" y="480" width="240" height="76" rx="6" class="on"/>
+<text x="360" y="513" text-anchor="middle" class="t">still refresh</text>
+<text x="360" y="536" text-anchor="middle" class="s">full recompute after 16 quiet frames</text>
+<line x1="360" y1="479" x2="360" y2="427" class="a" stroke-dasharray="3 4"/>
+
+<rect x="150" y="598" width="16" height="16" rx="3" class="sp"/><text x="174" y="611" class="l">spiking: only works on change</text>
+<rect x="400" y="598" width="16" height="16" rx="3" class="on"/><text x="424" y="611" class="l">always on</text>
+<rect x="520" y="598" width="16" height="16" rx="3" class="mem"/><text x="544" y="611" class="l">memory of earlier frames</text>
+</svg>

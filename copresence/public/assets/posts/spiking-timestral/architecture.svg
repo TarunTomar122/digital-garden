@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 660" width="820" height="660" role="img" aria-label="One update's journey through Spiking Timestral" font-family="Arial, Helvetica, sans-serif">
+<style>
+.t{font-size:17px;fill:#2a2622}
+.s{font-size:13.5px;fill:#6b6b6b;font-style:italic}
+.n{font-size:14px;fill:#6b6b6b;font-style:italic}
+.l{font-size:14px;fill:#3a342d}
+.io{fill:#dcefd6;stroke:#8cc283;stroke-width:1.5}
+.on{fill:#f0eeea;stroke:#b8b2a8;stroke-width:1.5}
+.sp{fill:#f8dfd4;stroke:#d99a80;stroke-width:1.5}
+.mem{fill:#d4eaf9;stroke:#7cb2dc;stroke-width:1.5}
+.a{stroke:#3a342d;stroke-width:1.6;fill:none}
+.d{stroke:#5b9bd0;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3a342d"/></marker>
+<marker id="bh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b9bd0"/></marker>
+</defs>
+<rect width="820" height="660" fill="#fdfbf7"/>
+
+<!-- row 1: input -->
+<rect x="40" y="30" width="200" height="76" rx="6" class="io"/>
+<text x="140" y="63" text-anchor="middle" class="t">new data</text>
+<text x="140" y="86" text-anchor="middle" class="s">one 32-point patch</text>
+<rect x="310" y="30" width="200" height="76" rx="6" class="on"/>
+<text x="410" y="63" text-anchor="middle" class="t">scaling</text>
+<text x="410" y="86" text-anchor="middle" class="s">mean, spread, asinh</text>
+<rect x="580" y="30" width="200" height="76" rx="6" class="on"/>
+<text x="680" y="63" text-anchor="middle" class="t">patch embedding</text>
+<text x="680" y="86" text-anchor="middle" class="s">16-bit weights</text>
+<line x1="241" y1="68" x2="308" y2="68" class="a" marker-end="url(#ah)"/>
+<line x1="511" y1="68" x2="578" y2="68" class="a" marker-end="url(#ah)"/>
+<path d="M680,107 V140 H128 V218" class="a" marker-end="url(#ah)"/>
+
+<!-- the 12 layers -->
+<rect x="28" y="164" width="764" height="252" rx="8" fill="none" stroke="#9d968c" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="780" y="190" text-anchor="end" class="n">× 12 layers (each with norms and residual adds)</text>
+
+<rect x="48" y="220" width="160" height="84" rx="6" class="sp"/>
+<text x="128" y="256" text-anchor="middle" class="t">Q · K · V</text>
+<text x="128" y="280" text-anchor="middle" class="s">charge neurons</text>
+<rect x="234" y="220" width="160" height="84" rx="6" class="on"/>
+<text x="314" y="256" text-anchor="middle" class="t">attention</text>
+<text x="314" y="280" text-anchor="middle" class="s">RoPE + softmax</text>
+<rect x="420" y="220" width="160" height="84" rx="6" class="sp"/>
+<text x="500" y="250" text-anchor="middle" class="t">output</text>
+<text x="500" y="270" text-anchor="middle" class="t">projection</text>
+<text x="500" y="292" text-anchor="middle" class="s">charge neurons</text>
+<rect x="606" y="220" width="166" height="84" rx="6" class="sp"/>
+<text x="689" y="256" text-anchor="middle" class="t">sparse MLP</text>
+<text x="689" y="280" text-anchor="middle" class="s">gated ReLU, 81% silent</text>
+<line x1="209" y1="262" x2="232" y2="262" class="a" marker-end="url(#ah)"/>
+<line x1="395" y1="262" x2="418" y2="262" class="a" marker-end="url(#ah)"/>
+<line x1="581" y1="262" x2="604" y2="262" class="a" marker-end="url(#ah)"/>
+
+<rect x="130" y="338" width="200" height="60" rx="6" class="mem"/>
+<text x="230" y="364" text-anchor="middle" class="t">K/V memory</text>
+<text x="230" y="385" text-anchor="middle" class="s">last 32 patches, in DDR3</text>
+<path d="M100,305 V368 H128" class="d" marker-end="url(#bh)"/>
+<text x="60" y="390" class="n">new K, V</text>
+<path d="M314,337 V307" class="d" marker-end="url(#bh)"/>
+
+<!-- row 3: output -->
+<path d="M689,305 V440 H320 V466" class="a" marker-end="url(#ah)"/>
+<rect x="220" y="468" width="200" height="76" rx="6" class="on"/>
+<text x="320" y="501" text-anchor="middle" class="t">head + quantiles</text>
+<text x="320" y="524" text-anchor="middle" class="s">16-bit weights</text>
+<rect x="490" y="468" width="200" height="76" rx="6" class="io"/>
+<text x="590" y="501" text-anchor="middle" class="t">48-step forecast</text>
+<text x="590" y="524" text-anchor="middle" class="s">with quantiles</text>
+<line x1="421" y1="506" x2="488" y2="506" class="a" marker-end="url(#ah)"/>
+
+<text x="410" y="580" text-anchor="middle" class="n">runs on the series and on its mirror (−x), then the two are averaged</text>
+
+<!-- legend -->
+<rect x="150" y="618" width="16" height="16" rx="3" class="sp"/><text x="174" y="631" class="l">spiking: only works on change</text>
+<rect x="400" y="618" width="16" height="16" rx="3" class="on"/><text x="424" y="631" class="l">always on</text>
+<rect x="520" y="618" width="16" height="16" rx="3" class="mem"/><text x="544" y="631" class="l">memory of earlier patches</text>
+</svg>
