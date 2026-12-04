@@ -105,6 +105,7 @@ export default async function ProjectPage({ params }: PageProps) {
               {doc.meta.date ? (
                 <span className="desc">
                   {formatDate(doc.meta.date)}
+                  {doc.meta.wip ? <span className="wip-badge">work in progress</span> : null}
                   <span className="sep">·</span>
                   {minutes} min read
                   {doc.meta.tags?.length ? (

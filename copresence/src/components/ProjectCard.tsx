@@ -24,7 +24,12 @@ export default function ProjectCard({ project }: { project: ProjectMeta }) {
         </div>
       ) : null}
       <div className="project-tile-body">
-        {project.date ? <span className="project-tile-date">{formatDate(project.date)}</span> : null}
+        {project.date || project.wip ? (
+          <span className="project-tile-date">
+            {formatDate(project.date)}
+            {project.wip ? <span className="wip-badge">work in progress</span> : null}
+          </span>
+        ) : null}
         <h3>{project.title}</h3>
         {project.description ? <p>{project.description}</p> : null}
         {project.tags && project.tags.length > 0 ? (

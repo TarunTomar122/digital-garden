@@ -2,7 +2,7 @@
 title: Froggy
 description: A robot arm I can talk to, running reach and grab policies I trained in a digital twin of my desk
 category: project
-cover: /assets/posts/froggy/thumbnail.jpg
+cover: /assets/posts/froggy/cover.jpg
 date: 2026-10-24
 tags:
     - python
@@ -17,7 +17,7 @@ related:
 updated: "2026-10-24"
 ---
 
-![Froggy holding the cube over the bowl](/assets/posts/froggy/thumbnail.jpg)
+![Froggy on my desk](/assets/posts/froggy/cover.jpg)
 
 ### Overview
 

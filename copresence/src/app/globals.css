@@ -159,6 +159,15 @@ iframe:not(.resume-iframe) {
   border-radius: 2px;
 }
 
+/* Videos embedded in posts */
+.prose-garden video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.75rem 0 0.5rem;
+  border-radius: 2px;
+}
+
 iframe.resume-iframe {
   display: block;
   margin: 0;
@@ -1990,6 +1999,22 @@ a.card {
 }
 
 .shelf-book-status[data-status="reading"] { color: #537047; }
+
+/* "Work in progress" marker on project cards and project pages */
+.wip-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--hl);
+  vertical-align: 1px;
+}
 .shelf-book-status[data-status="read"] { color: var(--ink-soft); }
 
 .raw-doc-inner .project-tile,

@@ -16,6 +16,7 @@ export type ProjectMeta = {
   date?: string;
   links?: ProjectLink[];
   tags?: string[];
+  wip?: boolean;
 };
 
 const projectsDir = path.join(process.cwd(), "projects");
@@ -39,7 +40,8 @@ export function getAllProjects(): ProjectMeta[] {
     const date = (data.date as string) || undefined;
     const tags = (data.tags as string[]) || undefined;
     const slug = filename.replace(/\.(md|mdx)$/i, "");
-    return { slug, title, description, seoTitle, seoDescription, updated, related, cover, date, tags } satisfies ProjectMeta;
+    const wip = data.wip === true;
+    return { slug, title, description, seoTitle, seoDescription, updated, related, cover, date, tags, wip } satisfies ProjectMeta;
   });
 
   return items.sort((a, b) => {
@@ -70,7 +72,8 @@ export function getProjectBySlug(
   const date = (data.date as string) || undefined;
   const tags = (data.tags as string[]) || undefined;
   const links: ProjectLink[] | undefined = normalizeLinks((data as any).links);
-  return { content, meta: { slug, title, description, seoTitle, seoDescription, updated, related, cover, date, links, tags } };
+  const wip = data.wip === true;
+  return { content, meta: { slug, title, description, seoTitle, seoDescription, updated, related, cover, date, links, tags, wip } };
 }
 
 function normalizeLinks(input: any): ProjectLink[] | undefined {
