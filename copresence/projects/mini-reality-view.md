@@ -68,32 +68,20 @@ The most interesting part was figuring out how to train it when there is no answ
 
 ####
 
-The trick that worked: train on a view where a real photo **does** exist.
+The trick: the model only has one job. **Rough splat picture in, clean real-looking picture out, from the same viewpoint.** So I train it on a view where a real photo exists, and use it on the view where one doesn't.
 
 ####
 
-nuScenes is a recording. Six cameras film the whole drive, and it also logs exactly where the car and each camera were at every moment. So for every training example:
+![Training: the input is the splats seen from where the front camera was 1.7 s later, and the model's output must match the real front-camera frame from the recording (red = moving cars, ignored). Final use: the input is the splats seen from the chase camera behind our car, and the output is our chase view, with no real photo to check against](/assets/posts/mini-reality-view/train-vs-use.jpg)
 
 ####
 
-- **Build the 3D scene** (Gaussian splats) from the six cameras at one moment.
-- **Render it from where the front camera will be 1.7 seconds later.** The car really drives to that spot, about 6 m ahead.
-- **The answer key is just a later frame of the same recording:** the photo the front camera actually took from that spot. Same viewpoint, so the pixels line up.
+- **Training: splats from the front camera's view.** The splats are built at one moment, then seen from where the **front camera** was 1.7 seconds later. nuScenes is a recording, so the answer is just a later frame of the same drive: the real photo the front camera took from that spot. Moving cars are left out of the score (red).
+- **Final use: splats from the chase (drone) view.** The same kind of splats are seen from the **chase camera**, 7.5 m behind and 2.4 m above our car, with our car drawn in. No real photo exists there, so nothing is checked. We just use the output.
 
 ####
 
-The model's job is the same in training and in use: take a rough splat render full of holes and smears, and turn it into a real-looking picture **from that same viewpoint**. The only thing that changes is where the splats are rendered from:
-
-####
-
-- **During training, the input is the splats rendered from the front camera's view** (1.7 s later). The output is checked against the real front-camera frame.
-- **During inference, the input is the splats rendered from the chase-cam view**, 7.5 m behind and 2.4 m above the car. There is no real photo from there, so there's nothing to check. The model just does the same cleanup it learned.
-
-![Top: training. The input is the splats rendered from the front camera's spot 1.7 s later, and the output is checked against the real frame recorded there (red = moving cars, ignored). Bottom: inference. The input is the splats rendered from behind the car, and the output is the chase view](/assets/posts/mini-reality-view/training-vs-use.jpg)
-
-####
-
-So the model never sees a single chase-cam view while training. It learns "rough splat render → real-looking picture" on front-camera views, and that skill carries over to the chase cam.
+So the model never sees a single chase view in training. It learns the clean-up skill on front-camera views and reuses it behind the car.
 
 ### How the model is conditioned
 

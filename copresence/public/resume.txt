@@ -11,44 +11,100 @@
 - GitHub: https://github.com/TarunTomar122
 - Twitter/X: @tarat_211
 
-## Story
+## Summary
 
-A lot of my work has ended up sitting somewhere between design, engineering, and figuring out how people should actually interact with intelligent systems.
+I build robots, study small brains, and try to get AI models to do more with less. Currently a master's student at the University of Edinburgh, previously a design engineer at Adobe.
+
+Most of what I work on these days comes back to one question: how much intelligence can you get out of very little? Very few neurons, very little compute, very cheap hardware. Insects find their way around the world with tiny brains, and I keep finding that a useful place to start.
+
+## What I'm working on now
+
+### How ants remember their routes (MSc dissertation)
+
+For my dissertation I'm working with Barbara Webb on how ants learn, remember and sometimes forget the routes they travel. An ant that runs into a trap on a familiar path learns to detour around it, and I'm trying to reproduce that by combining two models of the insect mushroom body: one that recognises a familiar route, and one for the circuits that decide what to approach and what to avoid. It starts in simulation and, if all goes well, ends up on a real robot.
+
+### Ted (robotics, in progress)
+
+After the arm I wanted something that has to balance. Ted is a small open-source biped I designed from scratch: about 28 cm tall, 1 kg, ten servos and a Raspberry Pi Zero 2 W for a brain. Every part is designed in code, the CAD goes straight into a MuJoCo twin, and a PPO walking policy trains there in 81 minutes on one GPU, with 4,096 Teds learning at once. He walks forwards, backwards and turns in sim without falling. All the parts are printed and the real robot is waiting on its last few servos.
+
+https://www.tarat.space/projects/ted-gooseby
+
+## Teaching neural networks to be lazy (spiking networks research)
+
+A lot of my research time goes into spiking, brain-inspired models: networks whose neurons only send a signal when something actually changes, so the compute follows how much is happening instead of how big the model is.
+
+### DeltaSR (video upscaling)
+
+A spiking video upscaler for live video like calls, webcams, doorbells and CCTV. It upscales 320×180 to 1280×720 frame by frame and only recomputes the parts of the frame that changed, so an empty doorbell scene costs almost nothing until someone walks in. On compressed fixed-camera video it beats the current state of the art, CDA-VSR (CVPR 2026), on all five benchmarks while using 3 to 9× less compute, and one dial trades quality for compute at run time with no retraining.
+
+https://www.tarat.space/projects/deltasr
+
+### Spiking Timestral (forecasting on an FPGA)
+
+I turned Mistral's Timestral-28M time-series foundation model into a true spiking network and ran it on a ~$30 FPGA. It stays within 2% of the original model (18th of 53 on fev-bench), needs about 40% fewer weight reads, and matched the Python reference bit-for-bit on all 414 test series on the first try. Streaming one series at a time it uses about 19× less energy per forecast than a GPU.
+
+https://www.tarat.space/projects/spiking-timestral
+
+### Other spiking work
+
+I've also tried the idea on signal classification and image generation, built a small compiler that turns trained networks into FPGA circuits, and most recently a spiking network that reasons through puzzles like Sudoku and mazes in loops, going quiet once its part of the puzzle is solved. I run most of this as a small AI-run lab, where models review each other's plans before anything touches a GPU.
+
+## Before this, at Adobe
 
 At Adobe, I spent a good amount of time working on the AI Toolkit for Spectrum. That started much earlier than just implementing components. I was working with designers, talking to product teams about the kinds of AI experiences they were trying to build, thinking through the interaction and visual patterns, and then helping turn that into something reusable across Adobe products.
 
 https://spectrum-web-components.adobe.com/?path=/docs/patterns-ai-toolkit-conversational-pattern-overview–docs
 
+## Things I've built
+
 Outside work I tend to build smaller things whenever an interaction feels like it could be better.
+
+### Mini Reality View
+
+A home-made version of Tesla's Reality View. Six ordinary car cameras go in, and a photo-real chase-cam video of the car comes out, with no LiDAR or HD maps. The cameras are turned into 3D Gaussian splats, and a Wan 2.1 video model I fine-tuned with a LoRA fills the holes and makes it look real in just 3 steps.
+
+https://www.tarat.space/projects/mini-reality-view
+
+### Froggy
+
+My SO-101 robot arm that you can just talk to. A realtime voice model plans, and reach and grab policies I trained in a digital twin of my desk do the physical work. Everything trains and runs on one MacBook.
+
+https://www.tarat.space/projects/froggy
 
 ### BetterVoice
 
-One of those was BetterVoice. I wanted voice input to AI to carry some of the context that is usually lost when you have to describe everything in words, so I made a macOS prototype where you can talk while circling things on your screen and the visual context gets captured alongside what you are saying. I put it online fairly quickly and it unexpectedly took off on X, which was fun.
+I wanted voice input to AI to carry some of the context that is usually lost when you have to describe everything in words, so I made a macOS prototype where you can talk while circling things on your screen and the visual context gets captured alongside what you are saying. I put it online fairly quickly and it unexpectedly took off on X, which was fun.
 
 https://github.com/TarunTomar122/better-voice
 
 ### Keep
 
-More recently I built Keep for my fiancée. We have been long distance for most of our relationship, and I wanted something much quieter and more physical than another messaging app. It is a tiny camera and e-ink display system where a photo taken in one place eventually appears on the other person's desk. I ended up working across the hardware, firmware, mobile app, image processing and the object itself.
+I built Keep for my fiancée. We have been long distance for most of our relationship, and I wanted something much quieter and more physical than another messaging app. It is a tiny camera and e-ink display system where a photo taken in one place eventually appears on the other person's desk. I ended up working across the hardware, firmware, mobile app, image processing and the object itself.
 
 https://github.com/TarunTomar122/keep
 
-### Products on the side
+### Trace
 
-I also build products on the side. The one I spend the most time on currently is Trace, a personalised daily briefing that tries to understand what you care about and compress everything happening in tech and AI into a small feed for you.
+A personalised daily briefing that tries to understand what you care about and compress everything happening in tech and AI into a small feed for you.
 
 https://yourtrace.online
 
-### ML research
+### StocksBrew
 
-Over the last year I have also been moving further down the stack into ML research. One piece of work looked at pruning visual networks:
+An open-source stock research app that Opus 5.5 built on its own over 24 hours, with Codex and Cursor acting as a strict judging council. My part was about three or four prompts and a lot of watching.
+
+https://stocksbrew.online
+
+## Earlier research
+
+Before the spiking work I spent a while on more conventional ML research. One piece looked at pruning visual networks:
 
 https://arxiv.org/pdf/2607.17052
 
-And more recently I have been studying visual grounding architectures and how much of the standard decoder architecture is actually necessary:
+And another studied visual grounding architectures and how much of the standard decoder architecture is actually necessary:
 
 https://github.com/TarunTomar122/visual-grounding-decoder-study/blob/main/paper/icprs/main.pdf
 
-### Toward robotics
+## The thread through all of it
 
-My interest in building intelligent systems has naturally pulled me toward robotics. I am currently putting together an SO-101 arm and experimenting with visual reasoning and planning for it, particularly how higher-level models can reason about the state of the world and choose useful actions rather than treating the robot as a direct action prediction problem.
+Looking back, it has mostly been one question asked at different depths. At Adobe it was how people should interact with intelligent systems. The side projects were me poking at that from the outside: giving AI more context, building quieter interfaces, letting agents do real work. Research pulled me further down, into how these models actually work and how little of them you really need. Robots and insect brains are the same question again, asked of the physical world: what is the smallest thing that can still behave intelligently, and what would it be like to live alongside?
