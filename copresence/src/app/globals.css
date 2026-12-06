@@ -412,6 +412,83 @@ a.card {
   font-size: 1.5rem;
 }
 
+/* Homepage writing list, laid out like a book's contents page. */
+.writing-index {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.writing-index > li + li {
+  margin-top: 20px;
+}
+
+.raw-doc-inner a.writing-index-link,
+a.writing-index-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.writing-index-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.writing-index-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  transition: color 0.3s ease;
+}
+
+.writing-index-link:hover .writing-index-title {
+  color: var(--hl);
+}
+
+.writing-index-leader {
+  flex: 1 1 auto;
+  min-width: 28px;
+  border-bottom: 1.5px dotted var(--accent-light);
+  opacity: 0.55;
+  transform: translateY(-5px);
+}
+
+.writing-index-date {
+  flex: 0 0 auto;
+  color: var(--accent-light);
+  font-size: 0.92rem;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.writing-index-desc {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.writing-index-desc .sep {
+  margin: 0 7px;
+  color: var(--accent-light);
+}
+
+.writing-index-tag {
+  color: var(--accent-light);
+  text-transform: lowercase;
+}
+
 .writing-card-date,
 .project-card-meta {
   margin: 6px 0 0;

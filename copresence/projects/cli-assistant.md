@@ -1,10 +1,10 @@
 ---
 title: Command-Line AI Assistant with RASA
-description: Terminal-based AI assistant using RASA NLP to handle emails, web searches, and music playback
+description: "Jarvis for the terminal: emails, web searches and music, built on RASA"
 category: project
 date: 2024-09-06
-tags: 
-    - python
+tags:
+    - agents
     - machine-learning
 links:
     - type: github

@@ -1,15 +1,12 @@
 ---
 title: DeltaSR
-description: Spiking live video upscaling that only computes where the video changed, with one dial to trade quality for compute
+description: A state-of-the-art spiking live video upscaler, trained from scratch. It beats the best existing live upscalers while using 3–9× less compute
 category: project
 cover: /assets/posts/deltasr/bear.jpg
 date: 2026-11-20
 tags:
-    - python
-    - pytorch
-    - spiking-neural-networks
-    - super-resolution
-    - video
+    - spiking-networks
+    - vision
 links:
     - type: link
       url: https://taruntomar122.github.io/deltasr/

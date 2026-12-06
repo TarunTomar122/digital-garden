@@ -1,10 +1,9 @@
 ---
 title: Anime Recommendation System
-description: I scraped data of over 100K users from MyAnimeList and built a recommendation system using collaborative filtering
+description: An anime recommender built on data scraped from 100K+ MyAnimeList users
 category: project
 date: 2024-12-25
-tags: 
-    - python
+tags:
     - machine-learning
 links:
     - type: github

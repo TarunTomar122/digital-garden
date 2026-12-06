@@ -1,13 +1,12 @@
 ---
 title: BetterVoice
-description: Voice dictation that also captures whatever you circle on screen, so your AI agent gets the prompt and the visual context together
+description: Talk to your AI agent while circling things on screen. 140K+ views on X and 280+ GitHub stars
 category: project
 cover: /assets/posts/better-voice/settings.png
 date: 2026-08-23
 tags:
-    - swift
-    - macos
-    - ai-agents
+    - apps
+    - agents
 links:
     - type: link
       url: https://taruntomar122.github.io/better-voice/

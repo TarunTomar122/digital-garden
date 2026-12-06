@@ -1,16 +1,16 @@
 ---
 title: AI-Curated Stock News Newsletter
-description: Daily AI-powered newsletter delivering personalized stock updates to your inbox before market opens
+description: A morning newsletter with AI summaries of news about your stocks, before the market opens
 category: project
 date: 2025-05-15
 tags:
-    - python
-    - nextjs
+    - automation
+    - web
 links:   
     - type: link
-    - url: https://stocksbrew.vercel.app/
+      url: https://stocksbrew.vercel.app/
     - type: github
-    - url: https://github.com/TarunTomar122/stocksbrew
+      url: https://github.com/TarunTomar122/stocksbrew
 related:
   - /projects/stocksbrew-online
   - /projects/stock-agents

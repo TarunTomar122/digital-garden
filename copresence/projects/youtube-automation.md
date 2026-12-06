@@ -1,10 +1,10 @@
 ---
 title: Automating youtube shorts
-description: I automated the creation of youtube shorts based on the most viewed parts of popular videos
+description: YouTube Shorts cut automatically from the most-replayed part of popular videos
 category: project
 date: 2024-12-25
-tags: 
-    - python
+tags:
+    - automation
 links:
     - type: github
       url: https://github.com/TarunTomar122/Automating-a-Youtube-Channel-without-using-AI

@@ -1,13 +1,12 @@
 ---
 title: Trace
-description: Reads 100+ tech sources every morning and turns them into the 10 stories that matter. Now free and open source
+description: An open-source news reader that turns 100+ tech sources into the 10 stories that matter each morning
 category: project
 cover: /assets/posts/trace/landing-2026-11.png
 date: 2026-01-18
 tags:
-    - nextjs
-    - python
-    - ai-agents
+    - web
+    - apps
 links:
     - type: link
       url: https://www.yourtrace.online

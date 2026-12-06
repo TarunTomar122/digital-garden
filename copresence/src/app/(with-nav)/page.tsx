@@ -33,9 +33,11 @@ function formatWritingDate(dateString?: string): string {
   if (!dateString) return "";
   const date = new Date(dateString);
   if (isNaN(date.getTime())) return dateString;
+  const thisYear = date.getFullYear() === new Date().getFullYear();
   return date.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
+    ...(thisYear ? {} : { year: "numeric" }),
   });
 }
 
@@ -80,7 +82,7 @@ const elsewhere = [
 export default async function Home() {
   const writings = getAllWritings();
   const projects = getAllProjects();
-  const recentWritings = writings.slice(0, 3);
+  const recentWritings = writings.slice(0, 7);
   // getAllProjects is newest-first, so featured projects follow date order too.
   const featuredSlugs = new Set(["ted-gooseby", "mini-reality-view", "deltasr", "froggy"]);
   const featuredProjects = projects.filter((p) => featuredSlugs.has(p.slug));
@@ -134,37 +136,6 @@ export default async function Home() {
           <NowPlaying />
         </div>
 
-        <section className="home-writing-section">
-          <div className="section-head">
-            <h2>
-              Selected writing <span className="count">({writings.length})</span>
-            </h2>
-            <p>Random thoughts and blogs — written by me.</p>
-          </div>
-          <ul className="cards">
-            {recentWritings.map((w) => (
-              <li key={w.slug}>
-                <Link href={`/writings/${w.slug}`} className="card">
-                  <div className="card-row">
-                    <div className="card-body">
-                      <h3 className="card-title">{w.title}</h3>
-                      {w.description ? (
-                        <p className="card-desc">{w.description}</p>
-                      ) : null}
-                      {w.date ? (
-                        <p className="writing-card-date">{formatWritingDate(w.date)}</p>
-                      ) : null}
-                    </div>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="section-more">
-            <Link href="/writings">All writings →</Link>
-          </p>
-        </section>
-
         <section>
           <div className="section-head">
             <h2>
@@ -181,6 +152,36 @@ export default async function Home() {
           </ul>
           <p className="section-more">
             <Link href="/projects">All projects →</Link>
+          </p>
+        </section>
+
+        <section className="home-writing-section">
+          <div className="section-head">
+            <h2>
+              Selected writing <span className="count">({writings.length})</span>
+            </h2>
+            <p>Random thoughts and blogs — written by me.</p>
+          </div>
+          <ul className="writing-index">
+            {recentWritings.map((w) => (
+              <li key={w.slug}>
+                <Link href={`/writings/${w.slug}`} className="writing-index-link">
+                  <span className="writing-index-row">
+                    <span className="writing-index-title">{w.title}</span>
+                    <span className="writing-index-leader" aria-hidden="true" />
+                    {w.date ? (
+                      <span className="writing-index-date">{formatWritingDate(w.date)}</span>
+                    ) : null}
+                  </span>
+                  {w.description ? (
+                    <span className="writing-index-desc">{w.description}</span>
+                  ) : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="section-more">
+            <Link href="/writings">All writings →</Link>
           </p>
         </section>
 

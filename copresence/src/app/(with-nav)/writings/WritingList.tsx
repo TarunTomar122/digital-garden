@@ -67,25 +67,26 @@ export default function WritingList({ years }: WritingListProps) {
           aria-labelledby={`writings-tab-${year}`}
           hidden={selectedYear !== year}
         >
-          <ul className="cards">
+          <ul className="writing-index">
             {writings.map((w) => (
               <li key={w.slug}>
-                <Link href={`/writings/${w.slug}`} className="card">
-                  <div className="card-body">
-                    <h3 className="card-title card-title-sm">{w.title}</h3>
-                    {w.description ? (
-                      <p className="card-desc">{w.description}</p>
-                    ) : null}
-                    <p className="writing-card-date">
-                      {w.dateLabel}
+                <Link href={`/writings/${w.slug}`} className="writing-index-link">
+                  <div className="writing-index-row">
+                    <h3 className="writing-index-title">{w.title}</h3>
+                    <span className="writing-index-leader" aria-hidden="true" />
+                    <span className="writing-index-date">{w.dateLabel}</span>
+                  </div>
+                  {w.description || w.category ? (
+                    <p className="writing-index-desc">
+                      {w.description}
+                      {w.description && w.category ? (
+                        <span className="sep" aria-hidden="true">·</span>
+                      ) : null}
                       {w.category ? (
-                        <>
-                          <span className="sep" aria-hidden="true">·</span>
-                          <span className="writing-card-tag">{w.category}</span>
-                        </>
+                        <span className="writing-index-tag">{w.category}</span>
                       ) : null}
                     </p>
-                  </div>
+                  ) : null}
                 </Link>
               </li>
             ))}

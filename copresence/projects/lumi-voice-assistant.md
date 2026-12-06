@@ -1,13 +1,12 @@
 ---
 title: Voice-Powered Todo App with On-Device AI
-description: Finetuned a 350M parameter LLM to understand natural language tasks and run locally on mobile
+description: A 350M LLM fine-tuned to turn plain speech into tasks, running locally on a phone
 category: project
 cover: /assets/posts/overengineering-lumi/feature.png
 date: 2025-10-07
 tags:
-    - react-native
-    - machine-learning
-    - fine-tuning
+    - llms
+    - apps
 links:
     - type: link
       url: https://colab.research.google.com/drive/1EOMzitHtcx7j-MU0xczpG9FX0xmS2_AG?usp=sharing

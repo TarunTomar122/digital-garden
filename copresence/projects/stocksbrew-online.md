@@ -1,14 +1,12 @@
 ---
 title: "StocksBrew: an AI agent for stocks"
-description: An open-source investing app that Opus 5.5 built in 24 hours on its own, judged by a council of Codex and Cursor
+description: "4 billion tokens, 24 hours, 3 prompts: an investing app Opus 5.5 built on its own"
 category: project
 cover: /assets/posts/stocksbrew-online/stock-page.jpg
 date: 2026-11-13
 tags:
     - agents
-    - nextjs
-    - python
-    - claude
+    - web
 links:
     - type: link
       url: https://stocksbrew.online

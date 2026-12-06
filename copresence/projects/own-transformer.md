@@ -1,12 +1,10 @@
 ---
 title: Coding my own transformer model
-description: I coded a small transformer model to act like my girlfriend
+description: A transformer I coded from scratch, without AI, that talks like my girlfriend
 category: project
 date: 2025-12-11
 tags:
-    - python
-    - machine-learning
-    - pytorch
+    - llms
 seoTitle: "Building a Transformer from Scratch in PyTorch"
 seoDescription: "How I learned the attention math, coded my own transformer block, and trained a small model on personal conversations."
 related:

@@ -1,15 +1,12 @@
 ---
 title: Spiking Timestral
-description: Mistral's Timestral-28M turned into a true spiking neural network, running bit-exact on a ~$30 FPGA
+description: Mistral's Timestral-28M as a true spiking network, running bit-exact on a $30 FPGA
 category: project
 cover: /assets/posts/spiking-timestral/hardware.jpg
 date: 2026-11-30
 tags:
-    - python
-    - pytorch
-    - spiking-neural-networks
-    - fpga
-    - time-series
+    - spiking-networks
+    - hardware
 links:
     - type: link
       url: https://taruntomar122.github.io/spiking-timestral/

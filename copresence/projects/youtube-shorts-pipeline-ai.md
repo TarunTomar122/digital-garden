@@ -1,13 +1,12 @@
 ---
 title: How I automated my YouTube Shorts pipeline
-description: Zero-touch YouTube Shorts from story to post.
+description: A finance Shorts channel that runs itself, from story to script to avatar to post
 category: project
 cover: /assets/projects/shorts-pipeline.svg
 date: 2026-06-09
 tags:
-  - automation
-  - ai
-  - video
+    - automation
+    - agents
 links:
   - type: youtube
     url: https://www.youtube.com/@stocksbrew.online

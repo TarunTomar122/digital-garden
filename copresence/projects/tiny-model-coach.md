@@ -1,12 +1,10 @@
 ---
 title: Finetuning Tiny Models for Personal Use
-description: Finetuned a 270M parameter model on my Strava data to create a personalized running coach
+description: A 270M Gemma fine-tuned on my Strava data into a personal running coach
 category: project
 date: 2025-08-17
 tags:
-    - python
-    - machine-learning
-    - fine-tuning
+    - llms
 links:
     - type: link
       url: https://colab.research.google.com/drive/1pwAkDF5Q5J9EVt01GUMrqS0DhI_dqn0V?usp=sharing

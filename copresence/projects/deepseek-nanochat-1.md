@@ -1,13 +1,12 @@
 ---
 title: Vision-Enhanced NanoChat with Extended Context
-description: Extending a tiny LLM's context limit by compressing text into visual tokens using a vision encoder
+description: Giving a tiny LLM a longer memory by letting it read text as images
 category: project
 cover: /assets/projects/vision-nanochat.svg
 date: 2025-11-05
-tags: 
-    - python
-    - machine-learning
-    - pytorch
+tags:
+    - llms
+    - vision
 links:   
     - type: github
       url: https://github.com/TarunTomar122/vision-encoded-nanochat

@@ -1,10 +1,11 @@
 ---
 title: AI-Powered UX Flow Design Canvas
-description: Collaborative canvas tool for generating and iterating on website wireframes using AI-assisted design
+description: An infinite canvas where you and an AI agent design website wireframes together
 category: project
 date: 2025-02-17
-tags: 
-    - nextjs
+tags:
+    - web
+    - agents
 links:
     - type: website
       url: https://project-nimbus.netlify.app/

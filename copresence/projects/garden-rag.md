@@ -1,12 +1,10 @@
 ---
 title: RAG-Powered AI Assistant for My Digital Garden
-description: Client-side RAG system that answers questions about my projects, writings, and experiences using semantic search
+description: "Ask my garden anything: a RAG system that runs entirely in your browser"
 category: project
 date: 2025-10-20
 tags:
-    - machine-learning
-    - python
-    - nextjs
+    - web
 links:   
     - type: link
       url: https://www.tarat.space/tarat-ai

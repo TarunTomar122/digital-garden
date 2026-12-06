@@ -1,17 +1,16 @@
 ---
 title: A stateful AI system that tries to predict stock prices (using news)
-description: Using daily news sentiment as a signal for next-day stock price movement
+description: Can today's news predict tomorrow's stock price? I tested it on my own data
 category: project
 cover: /assets/projects/stocks-agent/stocks-trend.png
 date: 2025-12-30
 tags:
-    - python
-    - nextjs
+    - machine-learning
 links:   
     - type: link
-    - url: https://stocksbrew.vercel.app/sentiment
+      url: https://stocksbrew.vercel.app/sentiment
     - type: github
-    - url: https://github.com/TarunTomar122/stocksbrew
+      url: https://github.com/TarunTomar122/stocksbrew
 related:
   - /projects/stocksbrew
 updated: "2026-10-07"

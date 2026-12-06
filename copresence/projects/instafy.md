@@ -1,15 +1,16 @@
 ---
 title: One-Click Photo Aesthetic Transfer Tool
-description: Upload any reference photo and instantly copy its color grading and visual style to your own images
+description: Copy the colour grading of any photo onto your own, in one click
 category: project
 date: 2025-10-14
 tags:
-    - nextjs
+    - vision
+    - web
 links:   
     - type: link
-    - url: https://instafy.in/
+      url: https://instafy.in/
     - type: github
-    - url: https://github.com/TarunTomar122/instafy
+      url: https://github.com/TarunTomar122/instafy
 ---
 
 ### Why?

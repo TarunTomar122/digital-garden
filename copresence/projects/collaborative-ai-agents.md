@@ -1,12 +1,11 @@
 ---
 title: Teaching Two AI Agents to Collaborate
-description: Training collaborative AI agents to trap a player using reinforcement learning in a grid-world environment
+description: Two RL agents that learn to trap a player together, with no playbook
 category: project
 date: 2025-08-10
 tags:
-    - python
-    - machine-learning
     - reinforcement-learning
+    - machine-learning
 seoTitle: "Collaborative Reinforcement Learning with Two DQN Agents"
 seoDescription: "A grid-world experiment in team rewards, shared embeddings, escape-route shaping, and the challenges of partial observability."
 related:

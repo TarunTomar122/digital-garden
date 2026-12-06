@@ -1,16 +1,14 @@
 ---
 title: Ted (Gooseby)
-description: A small open-source 3D-printed biped with 10 servos, a MuJoCo twin and an RL walking policy. Walks in sim, real robot coming together
+description: An open-source 3D-printed biped I designed from scratch, learning to walk with RL
 category: project
 cover: /assets/posts/ted-gooseby/cover.jpg
 date: 2026-12-03
 wip: true
 tags:
-    - python
     - robotics
-    - mujoco
     - reinforcement-learning
-    - 3d-printing
+    - hardware
 links:
     - type: link
       url: https://taruntomar122.github.io/ted-gooseby/

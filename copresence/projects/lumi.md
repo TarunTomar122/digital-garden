@@ -1,15 +1,15 @@
 ---
 title: Frictionless Task Manager with Natural Language Input
-description: Offline-first mobile app for managing tasks, habits, and notes using natural language parsing
+description: An offline-first app for tasks, habits and notes that you just type into naturally
 category: project
 date: 2025-06-10
 tags:
-    - react-native
+    - apps
 links:   
     - type: link
-    - url: https://play.google.com/store/apps/details?id=com.lumi.mobile
+      url: https://play.google.com/store/apps/details?id=com.lumi.mobile
     - type: github
-    - url: https://github.com/TarunTomar122/lumi
+      url: https://github.com/TarunTomar122/lumi
 related:
   - /projects/lumi-voice-assistant
 updated: "2026-10-07"

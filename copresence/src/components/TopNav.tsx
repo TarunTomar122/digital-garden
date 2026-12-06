@@ -7,14 +7,14 @@ import { createPortal } from "react-dom";
 
 const sections = [
   {
-    href: "/writings",
-    label: "Writings",
-    desc: "Essays, notes, and things I learn the hard way.",
-  },
-  {
     href: "/projects",
     label: "Projects",
     desc: "Experiments and builds, with write-ups.",
+  },
+  {
+    href: "/writings",
+    label: "Writings",
+    desc: "Essays, notes, and things I learn the hard way.",
   },
   {
     href: "/library",

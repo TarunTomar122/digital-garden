@@ -1,10 +1,10 @@
 ---
 title: Interactive Trip Planning with AI Details
-description: Map-based trip planner that marks locations and provides AI-generated details for places and restaurants
+description: Type a city and get a map of places to go, with AI notes on each one
 category: project
 date: 2025-02-28
-tags: 
-    - nextjs
+tags:
+    - web
 links:
     - type: website
       url: https://quick-trip-planner-production.up.railway.app/

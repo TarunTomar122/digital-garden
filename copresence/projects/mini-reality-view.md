@@ -1,14 +1,11 @@
 ---
 title: Mini Reality View
-description: A home-made Tesla-style Reality View. A diffusion model draws a chase-cam view of the car from its six cameras
+description: A drone-style shot of the car driving through a real street, made only from its six cameras. Inspired by Tesla's Reality View
 category: project
 cover: /assets/posts/mini-reality-view/thumbnail.jpg
 date: 2026-12-04
 tags:
-    - python
-    - pytorch
-    - diffusion
-    - computer-vision
+    - vision
 links:
     - type: link
       url: https://taruntomar122.github.io/mini-reality-view/

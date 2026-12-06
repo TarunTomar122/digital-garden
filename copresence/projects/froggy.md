@@ -1,14 +1,12 @@
 ---
 title: Froggy
-description: A robot arm I can talk to, running reach and grab policies I trained in a digital twin of my desk
+description: A voice-controlled robot arm that plays tic-tac-toe and tidies the desk, running policies trained in simulation on one MacBook
 category: project
 cover: /assets/posts/froggy/cover.jpg
 date: 2026-10-24
 tags:
-    - python
-    - pytorch
     - robotics
-    - mujoco
+    - hardware
 seoTitle: "Froggy: A Voice-Controlled Robot Arm With Policies Trained in Simulation"
 seoDescription: "Froggy is an SO-101 robot arm you can talk to: a realtime voice model plans, and point-conditioned reach and grab policies trained by imitation in a calibrated MuJoCo digital twin do the physical work. Everything trains and runs on one MacBook."
 related:
