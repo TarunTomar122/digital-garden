@@ -1146,83 +1146,79 @@ a.writing-index-link {
    Timeline
    ========================================================================== */
 
-.timeline-list {
-  position: relative;
-  padding-left: 24px;
-  list-style: none;
-  margin: 0;
+/* The full timeline page reuses the homepage's month / rail / entry layout,
+   with bigger titles and more room between entries. */
+.home-timeline.timeline-page-list {
+  --tl-dot: 11px;
+  --tl-mid: calc(1.4rem * 0.74);
+  margin-top: 8px;
 }
 
-.timeline-list::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 10px;
-  bottom: 10px;
-  width: 1px;
-  background: var(--line-strong);
-}
-
-.timeline-list li {
-  position: relative;
-  margin-bottom: 26px;
-  font-size: 1.05rem;
-}
-
-.timeline-list li::before {
-  content: "";
-  position: absolute;
-  left: -24px;
-  top: 7px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 1px solid var(--accent-light);
-  transition: border-color 0.25s ease, transform 0.25s var(--ease-spring);
-}
-
-.timeline-list li:hover::before {
-  border-color: var(--hl);
-  transform: scale(1.15);
-}
-
-.timeline-list > li {
+.home-timeline.timeline-page-list > li {
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 28px;
   animation: fade-up 0.45s var(--ease-out) both;
 }
 
-.timeline-list > li:nth-child(1) { animation-delay: 0.02s; }
-.timeline-list > li:nth-child(2) { animation-delay: 0.06s; }
-.timeline-list > li:nth-child(3) { animation-delay: 0.1s; }
-.timeline-list > li:nth-child(4) { animation-delay: 0.14s; }
-.timeline-list > li:nth-child(5) { animation-delay: 0.18s; }
-.timeline-list > li:nth-child(6) { animation-delay: 0.22s; }
-.timeline-list > li:nth-child(7) { animation-delay: 0.26s; }
-.timeline-list > li:nth-child(8) { animation-delay: 0.3s; }
-.timeline-list > li:nth-child(n + 9) { animation-delay: 0.34s; }
+.home-timeline.timeline-page-list > li:nth-child(1) { animation-delay: 0.02s; }
+.home-timeline.timeline-page-list > li:nth-child(2) { animation-delay: 0.06s; }
+.home-timeline.timeline-page-list > li:nth-child(3) { animation-delay: 0.1s; }
+.home-timeline.timeline-page-list > li:nth-child(4) { animation-delay: 0.14s; }
+.home-timeline.timeline-page-list > li:nth-child(5) { animation-delay: 0.18s; }
+.home-timeline.timeline-page-list > li:nth-child(6) { animation-delay: 0.22s; }
+.home-timeline.timeline-page-list > li:nth-child(7) { animation-delay: 0.26s; }
+.home-timeline.timeline-page-list > li:nth-child(8) { animation-delay: 0.3s; }
+.home-timeline.timeline-page-list > li:nth-child(n + 9) { animation-delay: 0.34s; }
 
-.timeline-title {
+.home-timeline.timeline-page-list time {
+  font-size: 1rem;
+  text-align: right;
+}
+
+.home-timeline.timeline-page-list .home-timeline-entry {
+  padding: 0 0 38px 30px;
+}
+
+.home-timeline.timeline-page-list h3 {
   font-family: var(--font-display);
   font-size: 1.4rem;
-  font-weight: 400;
-  color: var(--ink);
-  margin: 0;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
-.timeline-title a {
-  text-decoration: none;
-}
-
-.timeline-title a:hover {
-  color: var(--hl);
-}
-
-.timeline-meta {
-  font-size: 0.98rem;
+.home-timeline.timeline-page-list p {
+  font-size: 1rem;
   font-style: italic;
-  color: var(--muted);
-  margin: 4px 0 0;
+  margin-top: 4px;
+}
+
+.timeline-arrow {
+  display: inline-block;
+  margin-left: 0.35em;
+  font-size: 0.8em;
+  opacity: 0;
+  transform: translate(-4px, 2px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.home-timeline.timeline-page-list a:hover .timeline-arrow,
+.home-timeline.timeline-page-list a:focus-visible .timeline-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* No hover on touch screens, so keep a faint arrow to show it's a link. */
+@media (hover: none) {
+  .timeline-arrow {
+    opacity: 0.5;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-timeline.timeline-page-list > li { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
+  .home-timeline.timeline-page-list .home-timeline-entry { padding: 0 0 30px 20px; }
+  .home-timeline.timeline-page-list h3 { font-size: 1.2rem; }
+  .home-timeline.timeline-page-list { --tl-mid: calc(1.2rem * 0.74); }
 }
 
 /* ==========================================================================
@@ -1364,32 +1360,6 @@ a.writing-index-link {
 @media (max-width: 700px) {
   .goal-list {
     grid-template-columns: 1fr;
-  }
-}
-
-/* ==========================================================================
-   Easter egg link
-   ========================================================================== */
-
-.egg-link {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  font-size: 22px;
-  text-decoration: none !important;
-  opacity: 0.55;
-  transition: opacity 0.2s ease, transform 0.3s var(--ease-spring);
-  z-index: 40;
-}
-
-.egg-link:hover {
-  opacity: 1;
-  transform: scale(1.18) rotate(-10deg);
-}
-
-@media (max-width: 640px) {
-  .egg-link {
-    display: none;
   }
 }
 

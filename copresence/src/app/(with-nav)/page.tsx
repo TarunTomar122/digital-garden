@@ -226,9 +226,6 @@ export default async function Home() {
         ) : null}
       </div>
 
-      <Link href="/easter-eggs" aria-label="Psst, an easter egg" className="egg-link">
-        🥚
-      </Link>
     </main>
   );
 }

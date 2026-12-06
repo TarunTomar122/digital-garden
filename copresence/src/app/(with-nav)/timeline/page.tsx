@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import {
-  TIMELINE_ITEMS,
-  formatYearMonth,
-  getTimelineByYear,
-} from "@/lib/timeline";
+import { TIMELINE_ITEMS, getTimelineByYear } from "@/lib/timeline";
+
+// The year is already picked in the tabs, so each row only needs its month.
+function formatMonth(ym: string) {
+  const [year, month] = ym.split("-").map(Number);
+  if (!month) return String(year);
+  return new Date(year, month - 1, 1).toLocaleDateString("en-US", { month: "short" });
+}
 
 export default function TimeLinePage() {
   const itemsByYear = getTimelineByYear();
@@ -36,25 +39,26 @@ export default function TimeLinePage() {
           ))}
         </div>
 
-        <ul className="timeline-list" key={selectedYear}>
+        <ol className="home-timeline timeline-page-list" key={selectedYear}>
           {itemsByYear[selectedYear]?.map((item) => (
             <li key={`${item.date}-${item.title}`}>
-              <p className="timeline-title">
-                {item.link ? (
-                  <a href={item.link} target="_blank" rel="noreferrer">
-                    {item.title}
-                  </a>
-                ) : (
-                  item.title
-                )}
-              </p>
-              <p className="timeline-meta">
-                {formatYearMonth(item.date)}
-                {item.detail ? ` · ${item.detail}` : ""}
-              </p>
+              <time dateTime={item.date}>{formatMonth(item.date)}</time>
+              <div className="home-timeline-entry">
+                <h3>
+                  {item.link ? (
+                    <a href={item.link} target="_blank" rel="noreferrer">
+                      {item.title}
+                      <span className="timeline-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
+                {item.detail ? <p>{item.detail}</p> : null}
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </main>
   );
