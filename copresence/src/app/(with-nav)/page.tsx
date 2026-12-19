@@ -8,7 +8,6 @@ export const metadata = {
 
 import Link from "next/link";
 import { getTopTrack } from "@/actions/spotifyembed";
-import BipedRobot from "@/components/BipedRobot";
 import Bookshelf from "@/components/Bookshelf";
 import ProjectCard from "@/components/ProjectCard";
 import { getAllWritings } from "@/lib/writings";
@@ -95,7 +94,19 @@ export default async function Home() {
       <div className="raw-doc-inner">
         <header className="hero">
           <div className="hero-robot">
-            <BipedRobot />
+            <video
+              className="hero-video"
+              src="/assets/hero/ted-getting-up.mp4"
+              poster="/assets/hero/ted-getting-up-poster.jpg"
+              width={560}
+              height={560}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label="Ted, my 3D-printed biped, getting up off the floor"
+            />
           </div>
           <div className="hero-text">
             <h1>Tarat</h1>

@@ -1868,6 +1868,17 @@ a.writing-index-link {
   cursor: grabbing;
 }
 
+/* The hero loop: Ted getting up off the floor, cropped square. */
+.hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #d9cbb8;
+}
+
 /* The biped hero: a square canvas that fades in once the model has drawn. */
 .biped {
   position: relative;
