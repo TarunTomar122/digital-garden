@@ -2109,7 +2109,9 @@ a.writing-index-link {
 .project-tile-preview img {
   display: block;
   width: 100%;
-  height: auto;
+  /* Fill the whole box, even when the text beside it makes the row taller. */
+  height: 100%;
+  min-height: 137px;
   aspect-ratio: 1.6;
   object-fit: cover;
   transition: transform 0.3s var(--ease-out);
@@ -2264,7 +2266,7 @@ a.writing-index-link {
 
 @media (max-width: 640px) {
   .project-tile-with-cover { grid-template-columns: 1fr; gap: 14px; }
-  .project-tile-preview img { aspect-ratio: 16 / 9; }
+  .project-tile-preview img { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
   .project-tile-body { padding: 0 4px 5px; }
   .home-timeline > li { grid-template-columns: 58px minmax(0, 1fr); gap: 12px; }
   .home-timeline time { font-size: 0.82rem; white-space: nowrap; }
