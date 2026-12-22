@@ -116,6 +116,12 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     link: "https://www.instagram.com/p/DdghC3qCJFe/?img_index=1",
   },
   {
+    date: "2026-12",
+    title: "Won the Halo Competition",
+    detail: "1st in the Inkling post-training track, with Inkling Self-Spec",
+    link: "https://x.com/tarat_211/status/2129479026464932079",
+  },
+  {
     date: "2026-11",
     title: "Runner-up at Hack the Burgh 2026",
     detail: "Built a browser-use legal agent",
