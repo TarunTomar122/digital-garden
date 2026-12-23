@@ -117,6 +117,12 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     date: "2026-12",
+    title: "Paper accepted at IEEE ICPRS 2027 as an oral",
+    detail: "Do Visual Grounding Decoders Need Feed-Forward Networks?",
+    link: "https://github.com/TarunTomar122/visual-grounding-decoder-study",
+  },
+  {
+    date: "2026-12",
     title: "Won the Halo Competition",
     detail: "1st in the Inkling post-training track, with Inkling Self-Spec",
     link: "https://x.com/tarat_211/status/2129479026464932079",
